@@ -1,0 +1,22 @@
+{
+  "name": "fresagold-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scalable Playwright and Cucumber UI/API automation framework",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "pretest": "node scripts/prepare-reports.js",
+    "test": "node --test && cucumber-js",
+    "test:unit": "node --test",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:api": "cucumber-js --tags @api",
+    "test:ui": "cucumber-js --tags @ui"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "dotenv": "^16.4.7",
+    "playwright": "^1.51.0"
+  }
+}

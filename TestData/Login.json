@@ -1,0 +1,28 @@
+{
+  "valid": {
+    "username": "{{env:USERNAME}}",
+    "password": "{{env:PASSWORD}}"
+  },
+  "negative": {
+    "invalid-username-valid-password": {
+      "username": "invalid-user@example.invalid",
+      "password": "{{env:PASSWORD}}",
+      "expectedErrorPattern": "invalid|incorrect|not recognized|not found|authentication failed"
+    },
+    "valid-username-invalid-password": {
+      "username": "{{env:USERNAME}}",
+      "password": "intentionally-invalid-password",
+      "expectedErrorPattern": "invalid|incorrect|not recognized|not found|authentication failed"
+    },
+    "invalid-username-invalid-password": {
+      "username": "invalid-user@example.invalid",
+      "password": "intentionally-invalid-password",
+      "expectedErrorPattern": "invalid|incorrect|not recognized|not found|authentication failed"
+    },
+    "empty-credentials": {
+      "username": "",
+      "password": "",
+      "expectedErrorPattern": "required|enter|empty|missing"
+    }
+  }
+}
